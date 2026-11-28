@@ -1,4 +1,5 @@
 import { Geist, Geist_Mono } from "next/font/google";
+import { SITE_URL } from "./links";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -11,19 +12,38 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const title = "OnBars | Gamified Calisthenics App";
+const description =
+  "Discover calisthenics parks, track your workouts, and compete with other athletes by spreading your Aura across the map.";
+
 export const metadata = {
-  title: "OnBars | Gamified Calisthenics App",
-  description: "Discover calisthenics parks, track your workouts, and compete with other athletes by spreading your Aura across the map.",
+  metadataBase: new URL(SITE_URL),
+  title,
+  description,
+  keywords: ["calisthenics", "street workout", "calisthenics parks", "workout tracker", "pull up bars", "OnBars"],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "OnBars",
+    title,
+    description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+  },
+};
+
+export const viewport = {
+  themeColor: "#050505",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>{children}</body>
     </html>
   );
 }

@@ -1,12 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #050505;
+  --foreground: #ededed;
 }
 
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -14,17 +15,105 @@ html {
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Aura colors (same values as the app) */
+  --color-phoenix: #fb406c;
+  --color-poseidon: #009bd4;
+  --color-phantom: #6c40fb;
+  --color-primal: #22c55e;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* Brand gradient, taken from the logo ring (green → cyan → violet → pink) */
+@utility text-aura {
+  background-image: linear-gradient(100deg, #22c55e, #06b6d4 30%, #7c3aed 65%, #f43f5e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-aura {
+  background-image: linear-gradient(100deg, #22c55e, #06b6d4 30%, #7c3aed 65%, #f43f5e);
+}
+
+/* Horizontal galleries: hide scrollbar, fade the edges on mobile */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility edge-fade {
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+/* Spinning conic ring behind the hero logo */
+@keyframes aura-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes aura-drift {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(4%, -6%) scale(1.15);
+  }
+}
+
+@utility animate-aura-spin {
+  animation: aura-spin 14s linear infinite;
+}
+
+@utility animate-aura-drift {
+  animation: aura-drift 18s ease-in-out infinite;
+}
+
+/* Entrance animations (see components/Reveal.js) */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.intro {
+  animation: reveal-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both;
+}
+
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .intro,
+  .reveal {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
