@@ -45,7 +45,7 @@ export default function Contact() {
         <h1 className="text-4xl font-bold mb-4 tracking-tighter">Get in Touch</h1>
         
         <p className="text-gray-400 mb-8 leading-relaxed text-base md:text-lg">
-          For questions, support, or beta feedback, drop us a line anytime.
+          For questions, support, or feedback, drop us a line anytime.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full">
