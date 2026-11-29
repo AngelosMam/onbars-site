@@ -2,15 +2,16 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import SoundToggle from "./SoundToggle";
 import { InstagramIcon } from "./icons";
 import { INSTAGRAM_URL } from "../links";
 
 const LINKS = [
-  { href: "#features", label: "How it works" },
-  { href: "#preview", label: "App" },
-  { href: "#auras", label: "Auras" },
+  { href: "/#features", label: "How it works" },
+  { href: "/#preview", label: "App" },
+  { href: "/#auras", label: "Auras" },
 ];
 
 export default function Navbar() {
@@ -31,17 +32,17 @@ export default function Navbar() {
       }`}
     >
       <div className="max-w-6xl mx-auto flex items-center justify-between px-5 md:px-6 h-16">
-        <a href="#top" className="flex items-center gap-2.5 font-bold text-lg tracking-tight">
+        <Link href="/#top" className="flex items-center gap-2.5 font-bold text-lg tracking-tight">
           <Image src="/onbars-logo.png" width={30} height={30} alt="" priority />
           OnBars
-        </a>
+        </Link>
 
         <div className="flex items-center gap-3 md:gap-8">
           <div className="hidden md:flex items-center gap-8 text-sm text-zinc-400">
             {LINKS.map((l) => (
-              <a key={l.href} href={l.href} className="hover:text-white transition-colors">
+              <Link key={l.href} href={l.href} className="hover:text-white transition-colors">
                 {l.label}
-              </a>
+              </Link>
             ))}
             <a
               href={INSTAGRAM_URL}
@@ -56,12 +57,12 @@ export default function Navbar() {
 
           <SoundToggle />
 
-          <a
-            href="#download"
+          <Link
+            href="/#download"
             className="hidden sm:inline-flex rounded-full bg-white text-black text-sm font-semibold px-4 py-2 hover:bg-zinc-200 transition-colors"
           >
             Download
-          </a>
+          </Link>
 
           <button
             type="button"
@@ -86,10 +87,10 @@ export default function Navbar() {
             className="md:hidden overflow-hidden border-t border-white/5"
           >
             <div className="flex flex-col px-5 py-4 gap-1 text-base text-zinc-300">
-              {[...LINKS, { href: "#download", label: "Download" }].map((l) => (
-                <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="py-3 hover:text-white">
+              {[...LINKS, { href: "/#download", label: "Download" }].map((l) => (
+                <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="py-3 hover:text-white">
                   {l.label}
-                </a>
+                </Link>
               ))}
               <a
                 href={INSTAGRAM_URL}

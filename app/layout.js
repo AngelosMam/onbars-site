@@ -18,13 +18,11 @@ const description =
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
-  title,
+  title: { default: title, template: "%s | OnBars" },
   description,
   keywords: ["calisthenics", "street workout", "calisthenics parks", "workout tracker", "pull up bars", "OnBars"],
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    url: "/",
     siteName: "OnBars",
     title,
     description,

@@ -1,10 +1,14 @@
 import Image from "next/image";
-import Navbar from "./components/Navbar";
+import PageShell from "./components/PageShell";
 import Reveal from "./components/Reveal";
 import Gallery from "./components/Gallery";
 import StoreBadges from "./components/StoreBadges";
-import { ChartIcon, FlameIcon, InstagramIcon, MapPinIcon, UsersIcon } from "./components/icons";
+import { ChartIcon, FlameIcon, MapPinIcon, UsersIcon } from "./components/icons";
 import { APP_STORE_URL, INSTAGRAM_URL, PLAY_STORE_URL, SITE_URL } from "./links";
+
+export const metadata = {
+  alternates: { canonical: "/" },
+};
 
 const AURA = {
   phoenix: "#fb406c",
@@ -102,18 +106,8 @@ function SectionHeading({ eyebrow, title, children }) {
 
 export default function Home() {
   return (
-    <main id="top" className="relative min-h-screen bg-background text-white selection:bg-cyan-500/30 overflow-x-clip">
+    <PageShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-
-      {/* BACKGROUND: drifting aura blobs + faint grid */}
-      <div aria-hidden className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-        <div className="absolute -top-40 -left-40 size-[36rem] rounded-full bg-primal/10 blur-[120px] animate-aura-drift" />
-        <div className="absolute top-1/3 -right-40 size-[32rem] rounded-full bg-phantom/15 blur-[120px] animate-aura-drift [animation-delay:-6s]" />
-        <div className="absolute -bottom-40 left-1/4 size-[30rem] rounded-full bg-phoenix/10 blur-[120px] animate-aura-drift [animation-delay:-12s]" />
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_at_top,#000_20%,transparent_70%)]" />
-      </div>
-
-      <Navbar />
 
       {/* HERO */}
       <section className="max-w-6xl mx-auto px-5 md:px-6 pt-28 md:pt-40 pb-16 md:pb-24 grid md:grid-cols-[1.15fr_1fr] items-center gap-12 md:gap-8">
@@ -132,7 +126,7 @@ export default function Home() {
             <h1 className="mt-6 text-5xl sm:text-6xl lg:text-7xl font-black tracking-tighter leading-[0.95] text-balance">
               Train on bars.
               <br />
-              <span className="text-aura">Own the map.</span>
+              <span className="text-aura">Own the bars.</span>
             </h1>
           </Reveal>
 
@@ -262,29 +256,6 @@ export default function Home() {
           </div>
         </Reveal>
       </section>
-
-      {/* FOOTER */}
-      <footer className="border-t border-white/5 px-5 md:px-6 py-10">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
-          <div className="flex items-center gap-3 text-sm text-zinc-500">
-            <Image src="/onbars-logo.png" alt="" width={24} height={24} />
-            © {new Date().getFullYear()} OnBars. <span className="text-aura font-medium">Spread your Aura.</span>
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-zinc-500">
-            <a
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 hover:text-white transition-colors"
-            >
-              <InstagramIcon /> Instagram
-            </a>
-            <a href="/privacy" className="hover:text-white transition-colors">Privacy</a>
-            <a href="/terms" className="hover:text-white transition-colors">Terms</a>
-            <a href="/contact" className="hover:text-white transition-colors">Contact</a>
-          </div>
-        </div>
-      </footer>
-    </main>
+    </PageShell>
   );
 }

@@ -2,6 +2,13 @@
 
 Landing page του OnBars, ενός gamified calisthenics app για iOS και Android. Live στο https://onbarsapp.com (το domain ορίζεται στο `app/links.js`). Το ίδιο το app (Flutter) βρίσκεται στο `C:\Users\User\Desktop\people_on_bars`.
 
+## Ποιος δουλεύει στο project
+Ο χρήστης δεν είναι developer. Είναι γυμναστής και μαθαίνει κώδικα με τη βοήθεια AI. Στις απαντήσεις:
+- Εξήγησε με απλά ελληνικά τι αλλάζει και γιατί, χωρίς ορολογία χωρίς εξήγηση.
+- Λέγε ποιο αρχείο άλλαξε και τι θα δει ο ίδιος στο site.
+- Όταν χρειάζεται να κάνει κάτι μόνος του (π.χ. στο Vercel), δώσε βήματα ένα ένα.
+- Μην υποθέτεις ότι ξέρει εντολές, git ή Next.js. Πρότεινε εσύ τη λύση αντί να του δίνεις πολλές επιλογές.
+
 ## Stack
 - Next.js 16 (App Router, Turbopack), React 19, Tailwind CSS v4, framer-motion (μόνο στο mobile menu)
 - Χωρίς backend: η σελίδα είναι στατική
@@ -10,21 +17,25 @@ Landing page του OnBars, ενός gamified calisthenics app για iOS και
 - `npm run dev`: τοπικά στο http://localhost:3000
 - `npm run dev -- -H 0.0.0.0`: για τεστ από το κινητό στο ίδιο Wi-Fi (`http://<IP υπολογιστή>:3000`)
 - `npm run build`: τρέξε το πριν από κάθε push
-- `npm run lint`: έχει 14 παλιά errors (unescaped quotes) στα `app/privacy` και `app/terms`
+- `npm run lint`: πρέπει να βγαίνει χωρίς errors
 
 ## Deploy
 Το Vercel κάνει deploy αυτόματα με κάθε push στο `main`. Δεν υπάρχει Vercel CLI και δεν χρειάζεται έλεγχος του deploy status.
 
 ## Δομή
-- `app/page.js`: η αρχική, server component. Τα sections είναι hero, stats, features, preview, auras, download, about και footer.
+- `app/page.js`: η αρχική, server component. Τα sections είναι hero, stats, features, preview, auras, download και about.
+- `app/privacy`, `app/terms`, `app/contact`: server components με δικό τους `metadata` (τίτλος, canonical). Ίδιο design με την αρχική.
 - `app/components/`
-  - `Navbar.js`: client, με το mobile menu
+  - `PageShell.js`: κοινό πλαίσιο κάθε σελίδας (`Backdrop` + `Navbar` + `Footer`)
+  - `LegalPage.js`: layout για privacy/terms (`LegalPage` + `LegalSection`)
+  - `Navbar.js`: client, με το mobile menu. Τα links είναι `/#section` ώστε να δουλεύουν και από τις υποσελίδες.
+  - `CopyEmail.js`: client, το κουμπί Copy στο contact
   - `SoundToggle.js`: opt-in soundtrack. Το MP3 φορτώνει μόνο όταν ο χρήστης πατήσει play.
   - `Reveal.js`: CSS animations. Το `intro` παίζει στο φόρτωμα, αλλιώς παίζει με το scroll μέσω `animation-timeline: view()`.
   - `Gallery.js`: snap-scroll carousel για screenshots και auras
   - `StoreBadges.js`
   - `icons.js`
-- `app/links.js`: SITE_URL και τα links για App Store, Google Play, Instagram
+- `app/links.js`: SITE_URL, CONTACT_EMAIL και τα links για App Store, Google Play, Instagram
 - `app/globals.css`: χρώματα auras (`phoenix`, `poseidon`, `phantom`, `primal`), utilities `text-aura`/`bg-aura` (gradient του logo), keyframes
 - SEO: `opengraph-image.js`, `sitemap.js`, `robots.js`, JSON-LD στο `page.js`
 - `public/onbars-logo.png`: το logo. Αν αλλάξει, δώσε νέο όνομα αρχείου, γιατί το Next, ο browser και το Vercel κρατάνε cache ανά URL.
@@ -65,11 +76,11 @@ Landing page του OnBars, ενός gamified calisthenics app για iOS και
 - [ ] Ελληνική έκδοση (i18n)
 
 ### Φάση 4: Τελειώματα
-- [ ] Ίδιο design στα privacy / terms / contact και διόρθωση των lint errors
 - [ ] Συμπίεση των PNG στο `public/` και του `soundtrack.mp3` (3.4MB)
 
 ### Ολοκληρωμένα (Νοέμβριος 2026)
 - [x] Νέο logo
+- [x] Ίδιο design στα privacy / terms / contact, δικά τους metadata, διόρθωση των lint errors
 - [x] Redesign της αρχικής, μετατροπή σε server component, opt-in ήχος
 - [x] Open Graph image, sitemap, robots, JSON-LD, alt texts
 - [x] Αφαίρεση του beta-signup endpoint και της Supabase
