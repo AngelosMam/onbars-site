@@ -59,14 +59,14 @@ export default function Navbar() {
 
           <Link
             href="/#download"
-            className="hidden sm:inline-flex rounded-full bg-white text-black text-sm font-semibold px-4 py-2 hover:bg-zinc-200 transition-colors"
+            className="hidden sm:inline-flex rounded-full bg-white text-black text-sm font-semibold px-4 py-2 hover:bg-zinc-200 transition active:scale-95"
           >
             Download
           </Link>
 
           <button
             type="button"
-            className="md:hidden grid place-items-center size-10 text-zinc-300 hover:text-white"
+            className="md:hidden grid place-items-center size-10 text-zinc-300 hover:text-white transition active:scale-90"
             onClick={() => setOpen(!open)}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}

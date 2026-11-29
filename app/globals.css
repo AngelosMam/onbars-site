@@ -27,6 +27,7 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* Brand gradient, taken from the logo ring (green → cyan → violet → pink) */
@@ -101,12 +102,49 @@ body {
   }
 }
 
+/* Touch screens have no hover: feature cards light up in their color
+   as they pass the middle of the screen instead. */
+@keyframes card-focus {
+  0%, 30%, 70%, 100% {
+    border-color: rgb(255 255 255 / 0.1);
+    transform: none;
+  }
+  45%, 55% {
+    border-color: var(--c);
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes card-glow {
+  0%, 30%, 70%, 100% {
+    opacity: 0;
+  }
+  45%, 55% {
+    opacity: 0.25;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (hover: none) {
+    .feature-card {
+      animation: card-focus linear both;
+      animation-timeline: view();
+    }
+    .feature-glow {
+      animation: card-glow linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .intro,
-  .reveal {
+  .reveal,
+  .feature-card,
+  .feature-glow {
     animation: none !important;
   }
   *,

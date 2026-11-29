@@ -34,7 +34,7 @@ export default function Contact() {
               <div className="relative flex flex-col sm:flex-row gap-3">
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
-                  className="flex-1 rounded-2xl bg-white px-5 py-3.5 font-semibold text-black transition-colors hover:bg-zinc-200 break-all"
+                  className="flex-1 rounded-2xl bg-white px-5 py-3.5 font-semibold text-black transition hover:bg-zinc-200 active:scale-95 break-all"
                 >
                   {CONTACT_EMAIL}
                 </a>

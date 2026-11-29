@@ -199,9 +199,9 @@ export default function Home() {
             <Reveal key={title} delay={i * 0.08}>
               <div
                 style={{ "--c": color }}
-                className="group relative h-full overflow-hidden rounded-3xl border border-white/10 bg-zinc-950/60 p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-[var(--c)]"
+                className="feature-card group relative h-full overflow-hidden rounded-3xl border border-white/10 bg-zinc-950/60 p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-[var(--c)]"
               >
-                <div className="absolute -top-16 -right-16 size-40 rounded-full bg-[var(--c)] opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-25" />
+                <div className="feature-glow absolute -top-16 -right-16 size-40 rounded-full bg-[var(--c)] opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-25" />
                 <div className="relative">
                   <div className="flex items-center justify-between mb-6">
                     <span

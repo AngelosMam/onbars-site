@@ -39,6 +39,7 @@ Landing page του OnBars, ενός gamified calisthenics app για iOS και
   - `icons.js`
 - `app/links.js`: SITE_URL, CONTACT_EMAIL και τα links για App Store, Google Play, Instagram
 - `app/globals.css`: χρώματα auras (`phoenix`, `poseidon`, `phantom`, `primal`), utilities `text-aura`/`bg-aura` (gradient του logo), keyframes
+- Εφέ για κινητά (`globals.css`, μόνο σε `hover: none`): οι κάρτες features ανάβουν στο χρώμα τους όταν περνάνε από τη μέση της οθόνης (`.feature-card`, `.feature-glow`, scroll-driven CSS με `view()`). Δουλεύει σε Android, στο iPhone μόνο από iOS 26. Τα κουμπιά έχουν `active:scale-95`. Δοκιμάστηκε και εφέ στα carousels (με CSS και με IntersectionObserver), αλλά δεν φάνηκε στα κινητά του χρήστη και αφαιρέθηκε.
 - SEO: `opengraph-image.js`, `sitemap.js`, `robots.js`, JSON-LD στο `page.js`
 - Βίντεο στο `public/`: `onbars-hero-loop.mp4` (8,8 δευτ., χωρίς ήχο, autoplay στο section video), `onbars-trailer.mp4` (ολόκληρο, φορτώνει μόνο όταν πατηθεί "Watch full video") και τα posters τους. Πηγή: `Downloads/site_video.mp4` (HEVC, 54MB). Ξαναφτιάχνονται με ffmpeg (`C:fmpegin`) σε H.264 με `-movflags +faststart`, ξεκινώντας από 2,9 δευτ. για να κοπεί το 3-2-1 και το glitch.
 - `public/onbars-qr.png`: QR προς `https://onelink.to/h32nta` (iPhone → App Store, Android → Google Play). Εμφανίζεται μόνο σε desktop, στο download section.

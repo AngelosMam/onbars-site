@@ -51,7 +51,7 @@ export default function SoundToggle() {
       onClick={toggle}
       aria-label={playing ? "Mute soundtrack" : "Play soundtrack"}
       aria-pressed={playing}
-      className={`relative grid place-items-center size-10 rounded-full border transition-colors ${
+      className={`relative grid place-items-center size-10 rounded-full border transition active:scale-90 ${
         playing
           ? "border-cyan-400/50 text-cyan-300 bg-cyan-400/10"
           : "border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-600"
