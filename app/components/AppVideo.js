@@ -19,7 +19,7 @@ export default function AppVideo({ className = "" }) {
             controls
             playsInline
             aria-label="OnBars full video"
-            className="size-full object-cover"
+            className="size-full object-contain"
           />
         ) : (
           <video
@@ -31,7 +31,7 @@ export default function AppVideo({ className = "" }) {
             loop
             playsInline
             aria-label="OnBars app: an athlete’s handstand push-up story on a park, then the map of nearby parks"
-            className="size-full object-cover"
+            className="size-full object-contain"
           />
         )}
       </PhoneFrame>
