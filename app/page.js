@@ -3,6 +3,7 @@ import PageShell from "./components/PageShell";
 import Reveal from "./components/Reveal";
 import Gallery from "./components/Gallery";
 import StoreBadges from "./components/StoreBadges";
+import AppVideo from "./components/AppVideo";
 import { ChartIcon, FlameIcon, MapPinIcon, UsersIcon } from "./components/icons";
 import { APP_STORE_URL, INSTAGRAM_URL, PLAY_STORE_URL, SITE_URL } from "./links";
 
@@ -169,6 +170,24 @@ export default function Home() {
         </div>
       </section>
 
+      {/* VIDEO */}
+      <section id="video" className="scroll-mt-20 max-w-5xl mx-auto px-5 md:px-6 pt-24 md:pt-32 grid md:grid-cols-[1fr_auto] items-center gap-12 md:gap-20">
+        <Reveal className="text-center md:text-left">
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-zinc-500 mb-4">See it in action</p>
+          <h2 className="text-4xl md:text-5xl font-black tracking-tight text-balance">
+            Every park has a <span className="text-aura">story.</span>
+          </h2>
+          <p className="text-zinc-400 text-lg mt-5 max-w-md mx-auto md:mx-0 text-pretty">
+            Athletes post their sets as Park Stories, right on the map. See who owns each spot near you, then go
+            take it.
+          </p>
+        </Reveal>
+        <Reveal className="relative flex justify-center">
+          <div aria-hidden className="absolute -inset-10 rounded-full bg-[conic-gradient(from_0deg,#22c55e,#06b6d4,#7c3aed,#f43f5e,#22c55e)] blur-3xl opacity-30 animate-aura-spin" />
+          <AppVideo className="relative w-60 md:w-72" />
+        </Reveal>
+      </section>
+
       {/* FEATURES */}
       <section id="features" className="scroll-mt-20 max-w-6xl mx-auto px-5 md:px-6 py-24 md:py-32">
         <SectionHeading eyebrow="How it works" title="Your city is a battleground.">
@@ -230,6 +249,21 @@ export default function Home() {
                 Find local calisthenics spots, track your workouts, level up your Aura and claim your local bars.
               </p>
               <StoreBadges className="relative justify-center" />
+              <div className="relative hidden md:flex items-center justify-center gap-5 mt-10 pt-10 border-t border-white/5">
+                <Image
+                  src="/onbars-qr.png"
+                  alt="QR code to download OnBars"
+                  width={112}
+                  height={112}
+                  className="rounded-2xl bg-white p-1.5"
+                />
+                <div className="text-left">
+                  <p className="font-semibold">Scan to download</p>
+                  <p className="text-sm text-zinc-400 mt-1 max-w-[14rem]">
+                    Point your phone’s camera here. It opens the App Store or Google Play.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </Reveal>

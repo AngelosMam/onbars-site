@@ -23,13 +23,15 @@ Landing page του OnBars, ενός gamified calisthenics app για iOS και
 Το Vercel κάνει deploy αυτόματα με κάθε push στο `main`. Δεν υπάρχει Vercel CLI και δεν χρειάζεται έλεγχος του deploy status.
 
 ## Δομή
-- `app/page.js`: η αρχική, server component. Τα sections είναι hero, stats, features, preview, auras, download και about.
+- `app/page.js`: η αρχική, server component. Τα sections είναι hero (με το logo, μένει εκεί), stats, video, features, preview, auras, download και about.
 - `app/privacy`, `app/terms`, `app/contact`: server components με δικό τους `metadata` (τίτλος, canonical). Ίδιο design με την αρχική.
 - `app/components/`
   - `PageShell.js`: κοινό πλαίσιο κάθε σελίδας (`Backdrop` + `Navbar` + `Footer`)
   - `LegalPage.js`: layout για privacy/terms (`LegalPage` + `LegalSection`)
   - `Navbar.js`: client, με το mobile menu. Τα links είναι `/#section` ώστε να δουλεύουν και από τις υποσελίδες.
   - `CopyEmail.js`: client, το κουμπί Copy στο contact
+  - `PhoneFrame.js`: πλαίσιο κινητού (9:16) για τα βίντεο
+  - `AppVideo.js`: client, βουβό loop του app και κουμπί "Watch full video" που παίζει το ολόκληρο βίντεο με ήχο στο ίδιο πλαίσιο
   - `SoundToggle.js`: opt-in soundtrack. Το MP3 φορτώνει μόνο όταν ο χρήστης πατήσει play.
   - `Reveal.js`: CSS animations. Το `intro` παίζει στο φόρτωμα, αλλιώς παίζει με το scroll μέσω `animation-timeline: view()`.
   - `Gallery.js`: snap-scroll carousel για screenshots και auras
@@ -38,6 +40,8 @@ Landing page του OnBars, ενός gamified calisthenics app για iOS και
 - `app/links.js`: SITE_URL, CONTACT_EMAIL και τα links για App Store, Google Play, Instagram
 - `app/globals.css`: χρώματα auras (`phoenix`, `poseidon`, `phantom`, `primal`), utilities `text-aura`/`bg-aura` (gradient του logo), keyframes
 - SEO: `opengraph-image.js`, `sitemap.js`, `robots.js`, JSON-LD στο `page.js`
+- Βίντεο στο `public/`: `onbars-hero-loop.mp4` (8,8 δευτ., χωρίς ήχο, autoplay στο section video), `onbars-trailer.mp4` (ολόκληρο, φορτώνει μόνο όταν πατηθεί "Watch full video") και τα posters τους. Πηγή: `Downloads/site_video.mp4` (HEVC, 54MB). Ξαναφτιάχνονται με ffmpeg (`C:fmpegin`) σε H.264 με `-movflags +faststart`, ξεκινώντας από 2,9 δευτ. για να κοπεί το 3-2-1 και το glitch.
+- `public/onbars-qr.png`: QR προς `https://onelink.to/h32nta` (iPhone → App Store, Android → Google Play). Εμφανίζεται μόνο σε desktop, στο download section.
 - `public/onbars-logo.png`: το logo. Αν αλλάξει, δώσε νέο όνομα αρχείου, γιατί το Next, ο browser και το Vercel κρατάνε cache ανά URL.
 
 ## Κανόνες
@@ -65,8 +69,8 @@ Landing page του OnBars, ενός gamified calisthenics app για iOS και
 - [ ] Google Search Console + υποβολή του sitemap
 
 ### Φάση 2: Περισσότερα downloads
-- [ ] Video 5–8 δευτ. στο hero (pin που αλλάζει χρώμα στον χάρτη). Χρειάζεται screen recording από τον χρήστη.
-- [ ] Έξυπνο download: iPhone → μόνο App Store, Android → μόνο Google Play, desktop → QR code
+- [ ] Video με pin που αλλάζει χρώμα στον χάρτη (το τωρινό δεν το δείχνει καθαρά)
+- [ ] Έξυπνο download: iPhone → μόνο App Store, Android → μόνο Google Play (το QR για desktop έγινε)
 - [ ] Smart App Banner για iOS (`apple-itunes-app` meta, app id 6772950325)
 - [ ] FAQ section με FAQ schema
 
@@ -80,6 +84,7 @@ Landing page του OnBars, ενός gamified calisthenics app για iOS και
 
 ### Ολοκληρωμένα (Νοέμβριος 2026)
 - [x] Νέο logo
+- [x] Section με βίντεο του app κάτω από τα stats, QR code στο download
 - [x] Ίδιο design στα privacy / terms / contact, δικά τους metadata, διόρθωση των lint errors
 - [x] Redesign της αρχικής, μετατροπή σε server component, opt-in ήχος
 - [x] Open Graph image, sitemap, robots, JSON-LD, alt texts
