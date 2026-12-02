@@ -2,7 +2,9 @@ import Image from "next/image";
 import PageShell from "./components/PageShell";
 import Reveal from "./components/Reveal";
 import Gallery from "./components/Gallery";
+import Link from "next/link";
 import StoreBadges from "./components/StoreBadges";
+import DownloadCta from "./components/DownloadCta";
 import AppVideo from "./components/AppVideo";
 import { ChartIcon, FlameIcon, MapPinIcon, UsersIcon } from "./components/icons";
 import { APP_STORE_URL, INSTAGRAM_URL, PLAY_STORE_URL, SITE_URL } from "./links";
@@ -93,7 +95,22 @@ const jsonLd = {
   url: SITE_URL,
   image: `${SITE_URL}/onbars-logo.png`,
   sameAs: [APP_STORE_URL, PLAY_STORE_URL, INSTAGRAM_URL],
+  offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+  publisher: { "@id": `${SITE_URL}/#organization` },
 };
+
+function MoreLink({ href, children }) {
+  return (
+    <Reveal className="mt-10 text-center">
+      <Link
+        href={href}
+        className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-medium text-zinc-300 transition hover:border-white/30 hover:text-white active:scale-95"
+      >
+        {children} <span aria-hidden>→</span>
+      </Link>
+    </Reveal>
+  );
+}
 
 function SectionHeading({ eyebrow, title, children }) {
   return (
@@ -219,6 +236,7 @@ export default function Home() {
             </Reveal>
           ))}
         </div>
+        <MoreLink href="/features">See every feature</MoreLink>
       </section>
 
       {/* APP PREVIEW */}
@@ -233,41 +251,10 @@ export default function Home() {
           Join one of four Auras. Every park you claim turns your color on the map.
         </SectionHeading>
         <Gallery items={AURAS} itemClassName="w-[200px] md:w-[220px]" />
+        <MoreLink href="/auras">How the Auras work</MoreLink>
       </section>
 
-      {/* DOWNLOAD CTA */}
-      <section id="download" className="scroll-mt-20 max-w-5xl mx-auto px-5 md:px-6 pb-24 md:pb-32">
-        <Reveal>
-          <div className="bg-aura rounded-[2.5rem] p-px">
-            <div className="relative overflow-hidden rounded-[calc(2.5rem-1px)] bg-zinc-950 px-6 py-14 md:p-16 text-center">
-              <div aria-hidden className="absolute -top-24 left-1/2 -translate-x-1/2 size-72 rounded-full bg-phantom/30 blur-[100px]" />
-              <Image src="/onbars-logo.png" alt="" width={72} height={72} className="relative mx-auto mb-8" />
-              <h2 className="relative text-4xl md:text-6xl font-black tracking-tighter text-balance">
-                Your park is waiting.
-              </h2>
-              <p className="relative text-zinc-400 max-w-xl mx-auto mt-5 mb-10 md:text-lg text-pretty">
-                Find local calisthenics spots, track your workouts, level up your Aura and claim your local bars.
-              </p>
-              <StoreBadges className="relative justify-center" />
-              <div className="relative hidden md:flex items-center justify-center gap-5 mt-10 pt-10 border-t border-white/5">
-                <Image
-                  src="/onbars-qr.png"
-                  alt="QR code to download OnBars"
-                  width={112}
-                  height={112}
-                  className="rounded-2xl bg-white p-1.5"
-                />
-                <div className="text-left">
-                  <p className="font-semibold">Scan to download</p>
-                  <p className="text-sm text-zinc-400 mt-1 max-w-[14rem]">
-                    Point your phone’s camera here. It opens the App Store or Google Play.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </Reveal>
-      </section>
+      <DownloadCta />
 
       {/* ABOUT */}
       <section id="about" className="max-w-3xl mx-auto px-5 md:px-6 pb-24 md:pb-32">
@@ -286,6 +273,21 @@ export default function Home() {
             <p className="text-zinc-400">
               We’ve poured our passion, time and soul into this project, and your feedback keeps shaping the future of{" "}
               <strong className="text-white">OnBars</strong>.
+            </p>
+            <p className="text-zinc-400">
+              Questions? Read the{" "}
+              <Link href="/faq" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
+                OnBars FAQ
+              </Link>{" "}
+              or find{" "}
+              <Link href="/parks" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
+                calisthenics parks near you
+              </Link>
+              , starting with{" "}
+              <Link href="/greece" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
+                calisthenics parks in Greece
+              </Link>
+              .
             </p>
           </div>
         </Reveal>

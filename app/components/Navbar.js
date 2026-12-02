@@ -9,9 +9,10 @@ import { InstagramIcon } from "./icons";
 import { INSTAGRAM_URL } from "../links";
 
 const LINKS = [
-  { href: "/#features", label: "How it works" },
-  { href: "/#preview", label: "App" },
-  { href: "/#auras", label: "Auras" },
+  { href: "/features", label: "Features" },
+  { href: "/parks", label: "Parks" },
+  { href: "/auras", label: "Auras" },
+  { href: "/faq", label: "FAQ" },
 ];
 
 export default function Navbar() {

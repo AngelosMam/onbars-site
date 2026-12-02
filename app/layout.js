@@ -1,5 +1,5 @@
 import { Geist, Geist_Mono } from "next/font/google";
-import { SITE_URL } from "./links";
+import { APP_STORE_URL, CONTACT_EMAIL, INSTAGRAM_URL, PLAY_STORE_URL, SITE_URL } from "./links";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -21,8 +21,10 @@ export const metadata = {
   title: { default: title, template: "%s | OnBars" },
   description,
   keywords: ["calisthenics", "street workout", "calisthenics parks", "workout tracker", "pull up bars", "OnBars"],
+  applicationName: "OnBars",
   openGraph: {
     type: "website",
+    url: "/",
     siteName: "OnBars",
     title,
     description,
@@ -34,6 +36,29 @@ export const metadata = {
   },
 };
 
+// Tells Google who OnBars is: the official site, logo and profiles.
+const siteJsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${SITE_URL}/#organization`,
+    name: "OnBars",
+    url: SITE_URL,
+    logo: `${SITE_URL}/onbars-logo.png`,
+    email: CONTACT_EMAIL,
+    sameAs: [INSTAGRAM_URL, APP_STORE_URL, PLAY_STORE_URL],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    name: "OnBars",
+    alternateName: ["OnBars App", "onbarsapp"],
+    url: SITE_URL,
+    publisher: { "@id": `${SITE_URL}/#organization` },
+  },
+];
+
 export const viewport = {
   themeColor: "#050505",
 };
@@ -41,7 +66,10 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>{children}</body>
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }} />
+        {children}
+      </body>
     </html>
   );
 }

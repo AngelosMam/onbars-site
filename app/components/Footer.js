@@ -4,6 +4,11 @@ import { InstagramIcon } from "./icons";
 import { INSTAGRAM_URL } from "../links";
 
 const LINKS = [
+  { href: "/features", label: "Features" },
+  { href: "/parks", label: "Parks" },
+  { href: "/greece", label: "Greece" },
+  { href: "/auras", label: "Auras" },
+  { href: "/faq", label: "FAQ" },
   { href: "/privacy", label: "Privacy" },
   { href: "/terms", label: "Terms" },
   { href: "/contact", label: "Contact" },
