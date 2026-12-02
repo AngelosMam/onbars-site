@@ -144,7 +144,7 @@ export default function Home() {
             <h1 className="mt-6 text-5xl sm:text-6xl lg:text-7xl font-black tracking-tighter leading-[0.95] text-balance">
               Train on bars.
               <br />
-              <span className="text-aura">Own the bars.</span>
+              Own the <span className="text-aura">bars.</span>
             </h1>
           </Reveal>
 
@@ -162,14 +162,16 @@ export default function Home() {
 
         <Reveal intro delay={0.1} className="order-1 md:order-2 flex justify-center">
           <div className="group relative size-56 sm:size-72 lg:size-96">
-            <div className="absolute inset-[6%] rounded-full bg-[conic-gradient(from_0deg,#22c55e,#06b6d4,#7c3aed,#f43f5e,#22c55e)] blur-3xl opacity-50 animate-aura-spin transition-opacity duration-500 group-hover:opacity-80" />
+            <div className="absolute inset-[6%] opacity-50 transition-[opacity,scale] duration-700 ease-out group-hover:opacity-90 group-hover:scale-115">
+              <div className="size-full rounded-full bg-[conic-gradient(from_0deg,#22c55e,#06b6d4,#7c3aed,#f43f5e,#22c55e)] blur-3xl animate-aura-spin" />
+            </div>
             <Image
               src="/onbars-logo.png"
               alt="OnBars logo"
               fill
               priority
               sizes="(min-width: 1024px) 384px, 288px"
-              className="relative object-contain transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-3"
+              className="relative object-contain transition-[translate,scale,filter] duration-700 ease-out group-hover:-translate-y-2 group-hover:scale-[1.03] group-hover:drop-shadow-[0_0_24px_rgba(255,255,255,0.25)]"
             />
           </div>
         </Reveal>

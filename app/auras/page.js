@@ -15,10 +15,10 @@ export const metadata = {
 };
 
 const AURAS = [
-  { name: "Phoenix", src: "/PHOENIX.png", color: "#fb406c", text: "Overwhelming Passion & Relentless Drive" },
-  { name: "Poseidon", src: "/POSEIDON.png", color: "#009bd4", text: "Unmatched Endurance & Deep Strength" },
-  { name: "Phantom", src: "/PHANTOM.png", color: "#6c40fb", text: "Silent Work & Superior Skill" },
-  { name: "Primal", src: "/PRIMAL.png", color: "#22c55e", text: "Solid Discipline & Pure Instinct" },
+  { name: "Phoenix", src: "/app/aura-phoenix-3d.jpg", color: "#fb406c", text: "Overwhelming Passion & Relentless Drive" },
+  { name: "Poseidon", src: "/app/aura-poseidon-3d.jpg", color: "#009bd4", text: "Unmatched Endurance & Deep Strength" },
+  { name: "Phantom", src: "/app/aura-phantom-3d.jpg", color: "#6c40fb", text: "Silent Work & Superior Skill" },
+  { name: "Primal", src: "/app/aura-primal-3d.jpg", color: "#22c55e", text: "Solid Discipline & Pure Instinct" },
 ];
 
 export default function Auras() {
@@ -28,7 +28,9 @@ export default function Auras() {
       eyebrow="Auras"
       title={
         <>
-          Four Auras. <span className="text-aura">One map.</span>
+          One map.
+          <br />
+          Four <span className="text-aura">Auras.</span>
         </>
       }
       intro="In OnBars every athlete belongs to an Aura, and every calisthenics park on the map belongs to one too. Pick yours and paint your city in its color."
@@ -44,8 +46,8 @@ export default function Auras() {
               <Image
                 src={a.src}
                 alt={`${a.name} Aura — ${a.text}`}
-                width={1080}
-                height={1920}
+                width={720}
+                height={1280}
                 sizes="(min-width: 1024px) 240px, 45vw"
                 className="w-full h-auto"
               />
@@ -60,14 +62,14 @@ export default function Auras() {
         ))}
       </section>
 
-      <InfoSection title="How do Auras work?" color="#6c40fb">
+      <InfoSection title="How do Auras work?" color="#009bd4">
         <p>
           When you sign up for OnBars you choose one of the four Auras. Every park you claim turns your Aura’s color on the
           map, so each city becomes a battleground between Phoenix, Poseidon, Phantom and Primal.
         </p>
       </InfoSection>
 
-      <InfoSection title="How do you claim a park?" color="#fb406c" image={{ src: "/screen3.png", alt: "OnBars app: choosing the skill to claim a park with as Aura Farmer" }}>
+      <InfoSection title="How do you claim a park?" color="#fb406c" image={{ src: "/app/aura-farming-skill.jpg", width: 720, height: 1280, alt: "OnBars app: select the skill you claim a park with" }}>
         <p>
           Go to a calisthenics park, train within its range and upload an <strong>Aura Story</strong>: a short video
           of the skill you’re claiming the park with. Once it’s verified, you become the park’s{" "}
@@ -76,7 +78,7 @@ export default function Auras() {
         </p>
       </InfoSection>
 
-      <InfoSection title="Level up your Aura" color="#009bd4" image={{ src: "/screen7.png", alt: "OnBars app: Aura level up screen" }}>
+      <InfoSection reverse title="Level up your Aura" color="#6c40fb" image={{ src: "/app/aura-level.jpg", width: 720, height: 1558, alt: "OnBars Phantom Aura level 15" }}>
         <p>
           Workouts, claims and BarDuels earn you Aura, and your Aura level grows as you train. Higher levels unlock
           new skills, and holding a park makes you its <strong>Spot King</strong>, with medals on your profile and

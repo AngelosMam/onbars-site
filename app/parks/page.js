@@ -19,14 +19,14 @@ export default function Parks() {
       eyebrow="Calisthenics parks"
       title={
         <>
-          Every bar in your city, <span className="text-aura">on one map.</span>
+          Every bar in your city, on one <span className="text-aura">map.</span>
         </>
       }
       intro="Pull up bars, dip bars, parallel bars and monkey bars. OnBars maps more than 65,000 calisthenics and street workout spots, and the community confirms them one by one."
       cta="Find your nearest park."
       ctaText="Download OnBars and see the calisthenics parks around you, with their equipment, leaderboards and the Aura that owns them."
     >
-      <InfoSection title="The closest park, in real time" color="#009bd4" image={{ src: "/screen1.png", alt: "OnBars map with calisthenics parks and their colored Aura pins" }}>
+      <InfoSection title="The closest park, in real time" color="#009bd4" image={{ src: "/app/map-explore.jpg", width: 720, height: 1280, alt: "OnBars map: explore calisthenics parks and find your next workout spot" }}>
         <p>
           Open the map and see the calisthenics parks closest to you in real time. Each pin is colored by the Aura
           that holds the park, so you can see at a glance who owns the spots in your city.
@@ -41,7 +41,7 @@ export default function Parks() {
         </p>
       </InfoSection>
 
-      <InfoSection title="See who trains there" color="#6c40fb" image={{ src: "/screen4.png", alt: "OnBars park page with Park Stories and the current Spot King" }}>
+      <InfoSection reverse title="See who trains there" color="#6c40fb" image={{ src: "/app/map-spot-king.jpg", width: 720, height: 1280, alt: "OnBars park on the map with its Spot Farmer and the Start Workout button" }}>
         <p>Every park has its own page with:</p>
         <ul>
           <li>a monthly leaderboard of the athletes who train there the most,</li>
@@ -53,7 +53,7 @@ export default function Parks() {
         </p>
       </InfoSection>
 
-      <InfoSection title="Confirm spots and earn rewards" color="#fb406c">
+      <InfoSection title="Confirm spots and earn rewards" color="#fb406c" image={{ src: "/app/unverified-park.jpg", width: 720, height: 1468, alt: "OnBars Unverified Park: add its equipment and photos, or report it" }}>
         <p>
           Most of the 65,000+ spots on the map are still <strong>unverified</strong>: nobody has confirmed them yet,
           so they have no photos and no equipment listed. That’s where you come in.

@@ -19,7 +19,7 @@ export default function Greece() {
       eyebrow="Greece"
       title={
         <>
-          Calisthenics parks <span className="text-aura">in Greece.</span>
+          Calisthenics parks in <span className="text-aura">Greece.</span>
         </>
       }
       intro="OnBars was born in Greece. Its first community trains here, and every week more Greek parks get confirmed on the map."
@@ -29,7 +29,7 @@ export default function Greece() {
       <InfoSection
         title="Street workout parks all over Greece"
         color="#009bd4"
-        image={{ src: "/screen1.png", alt: "OnBars map with calisthenics parks in Athens and their Aura pins" }}
+        image={{ src: "/app/map-athens.jpg", width: 720, height: 1558, alt: "OnBars map with calisthenics parks around Penteli, Athens, and their Aura pins" }}
       >
         <p>
           From <strong>Athens</strong> and <strong>Thessaloniki</strong> to <strong>Patras</strong>,{" "}
@@ -39,7 +39,7 @@ export default function Greece() {
         </p>
       </InfoSection>
 
-      <InfoSection title="Confirmed by Greek athletes" color="#22c55e">
+      <InfoSection reverse title="Confirmed by Greek athletes" color="#22c55e" image={{ src: "/app/unverified-map.jpg", width: 720, height: 1470, alt: "An unverified calisthenics park on the OnBars map, waiting to be confirmed" }}>
         <p>
           Greek athletes are confirming the parks one by one: they add the equipment and photos of the parks they
           train at, and report the spots that don’t exist. Every confirmation earns rewards in the app, and makes the

@@ -64,8 +64,9 @@ export default function InfoPage({ path, eyebrow, title, intro, jsonLd = [], cta
 }
 
 // A titled block of text inside a content page, with an optional app
-// screenshot (720x1309) next to it on desktop and below it on mobile.
-export function InfoSection({ title, color, image, children }) {
+// screenshot (default 720x1309) next to it on desktop and below it on mobile.
+// `reverse` puts the screenshot on the left on desktop.
+export function InfoSection({ title, color, image, reverse = false, children }) {
   const text = (
     <>
       <h2 className="flex items-center gap-3 text-2xl md:text-3xl font-black tracking-tight text-balance mb-5">
@@ -88,15 +89,17 @@ export function InfoSection({ title, color, image, children }) {
 
   return (
     <section className="max-w-5xl mx-auto px-5 md:px-6 pb-14 md:pb-20">
-      <Reveal className="grid md:grid-cols-[1fr_260px] items-center gap-10 md:gap-16">
+      <Reveal
+        className={`grid items-center gap-10 md:gap-16 ${reverse ? "md:grid-cols-[260px_1fr]" : "md:grid-cols-[1fr_260px]"}`}
+      >
         <div>{text}</div>
         <Image
           src={image.src}
           alt={image.alt}
-          width={720}
-          height={1309}
+          width={image.width ?? 720}
+          height={image.height ?? 1309}
           sizes="260px"
-          className="mx-auto w-56 md:w-full h-auto rounded-[1.75rem] border border-white/10 shadow-2xl"
+          className={`mx-auto w-56 md:w-full h-auto rounded-[1.75rem] border border-white/10 shadow-2xl ${reverse ? "md:order-first" : ""}`}
           style={color ? { boxShadow: `0 0 60px -20px ${color}` } : undefined}
         />
       </Reveal>
