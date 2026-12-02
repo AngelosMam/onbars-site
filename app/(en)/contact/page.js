@@ -1,13 +1,14 @@
-import PageShell from "../components/PageShell";
-import Reveal from "../components/Reveal";
-import CopyEmail from "../components/CopyEmail";
-import { InstagramIcon, MailIcon } from "../components/icons";
-import { CONTACT_EMAIL, INSTAGRAM_URL } from "../links";
+import { pageAlternates } from "../../i18n";
+import PageShell from "../../components/PageShell";
+import Reveal from "../../components/Reveal";
+import CopyEmail from "../../components/CopyEmail";
+import { InstagramIcon, MailIcon } from "../../components/icons";
+import { CONTACT_EMAIL, INSTAGRAM_URL } from "../../links";
 
 export const metadata = {
   title: "Contact",
   description: "Questions, support or feedback about OnBars? Get in touch with the team.",
-  alternates: { canonical: "/contact" },
+  alternates: pageAlternates("en", "/contact"),
 };
 
 export default function Contact() {

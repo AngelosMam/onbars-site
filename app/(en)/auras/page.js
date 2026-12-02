@@ -1,18 +1,14 @@
+import { pageMetadata } from "../../i18n";
 import Image from "next/image";
 import Link from "next/link";
-import InfoPage, { InfoSection } from "../components/InfoPage";
-import Reveal from "../components/Reveal";
+import InfoPage, { InfoSection } from "../../components/InfoPage";
+import Reveal from "../../components/Reveal";
 
 const title = "What are the OnBars Auras? Phoenix, Poseidon, Phantom & Primal";
 const description =
   "The four OnBars Auras: Phoenix, Poseidon, Phantom and Primal. Pick your Aura, claim calisthenics parks with your skills and spread your color across the map.";
 
-export const metadata = {
-  title: { absolute: title },
-  description,
-  alternates: { canonical: "/auras" },
-  openGraph: { type: "website", siteName: "OnBars", title, description, url: "/auras" },
-};
+export const metadata = pageMetadata("en", "/auras", title, description);
 
 const AURAS = [
   { name: "Phoenix", src: "/app/aura-phoenix-3d.jpg", color: "#fb406c", text: "Overwhelming Passion & Relentless Drive" },

@@ -1,5 +1,5 @@
-import LegalPage, { LegalSection } from "../components/LegalPage";
-import { CONTACT_EMAIL } from "../links";
+import LegalPage, { LegalSection } from "../../components/LegalPage";
+import { CONTACT_EMAIL } from "../../links";
 
 export const metadata = {
   title: "Terms of Service",

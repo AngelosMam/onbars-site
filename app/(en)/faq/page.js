@@ -1,23 +1,23 @@
-import InfoPage from "../components/InfoPage";
-import Reveal from "../components/Reveal";
-import { CONTACT_EMAIL } from "../links";
+import { pageMetadata } from "../../i18n";
+import InfoPage from "../../components/InfoPage";
+import Reveal from "../../components/Reveal";
+import { CONTACT_EMAIL } from "../../links";
 
 const title = "OnBars FAQ: questions about the calisthenics app";
 const description =
   "Answers about OnBars: is it free, where to find calisthenics parks, how Auras, Spot King and BarDuels work, offline workouts and more.";
 
-export const metadata = {
-  title: { absolute: title },
-  description,
-  alternates: { canonical: "/faq" },
-  openGraph: { type: "website", siteName: "OnBars", title, description, url: "/faq" },
-};
+export const metadata = pageMetadata("en", "/faq", title, description);
 
 // Plain-text answers: shown on the page and sent to Google as FAQ data.
 const FAQS = [
   {
     q: "What is OnBars?",
     a: "OnBars is a gamified calisthenics and street workout app for iPhone and Android. It combines a map of 65,000+ calisthenics spots, workout logging at the park and a game where athletes claim parks for their Aura.",
+  },
+  {
+    q: "What is calisthenics?",
+    a: "Calisthenics is strength training with your own bodyweight: pull ups, dips, push ups, muscle ups and skills like the handstand, front lever or planche. Street workout is calisthenics done outdoors, on the bars of public parks, and that is exactly what OnBars is built for.",
   },
   {
     q: "Is onbarsapp.com the official OnBars website?",

@@ -30,6 +30,12 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Greek pages: Geist has no Greek letters, so Greek text uses Inter. Inter must
+   come before "Geist Fallback" (Arial), which would otherwise draw them thin. */
+html[lang="el"] body {
+  font-family: "Geist", var(--font-greek), "Geist Fallback", system-ui, sans-serif;
+}
+
 /* Brand gradient, taken from the logo ring (green → cyan → violet → pink) */
 @utility text-aura {
   background-image: linear-gradient(100deg, #22c55e, #06b6d4 30%, #7c3aed 65%, #f43f5e);

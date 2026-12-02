@@ -1,16 +1,12 @@
+import { pageMetadata } from "../../i18n";
 import Link from "next/link";
-import InfoPage, { InfoSection } from "../components/InfoPage";
+import InfoPage, { InfoSection } from "../../components/InfoPage";
 
 const title = "OnBars features: calisthenics park map, Aura battles & BarDuels";
 const description =
   "All OnBars features: a map of 65,000+ calisthenics spots, workout logging at the park, Aura Stories, Spot King, BarDuels, skill progressions and the Bars Feed.";
 
-export const metadata = {
-  title: { absolute: title },
-  description,
-  alternates: { canonical: "/features" },
-  openGraph: { type: "website", siteName: "OnBars", title, description, url: "/features" },
-};
+export const metadata = pageMetadata("en", "/features", title, description);
 
 export default function Features() {
   return (

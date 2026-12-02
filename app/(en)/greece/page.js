@@ -1,16 +1,12 @@
+import { pageMetadata } from "../../i18n";
 import Link from "next/link";
-import InfoPage, { InfoSection } from "../components/InfoPage";
+import InfoPage, { InfoSection } from "../../components/InfoPage";
 
 const title = "Calisthenics parks in Greece: street workout spots on the OnBars map";
 const description =
   "Find calisthenics and street workout parks across Greece, from Athens and Thessaloniki to the islands. OnBars started in Greece and its community is confirming parks all over the country.";
 
-export const metadata = {
-  title: { absolute: title },
-  description,
-  alternates: { canonical: "/greece" },
-  openGraph: { type: "website", siteName: "OnBars", title, description, url: "/greece" },
-};
+export const metadata = pageMetadata("en", "/greece", title, description);
 
 export default function Greece() {
   return (

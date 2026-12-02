@@ -4,29 +4,24 @@ import PageShell from "./PageShell";
 import Reveal from "./Reveal";
 import DownloadCta from "./DownloadCta";
 import { SITE_URL } from "../links";
-
-const PAGES = [
-  { href: "/features", label: "Features" },
-  { href: "/parks", label: "Parks" },
-  { href: "/greece", label: "Greece" },
-  { href: "/auras", label: "Auras" },
-  { href: "/faq", label: "FAQ" },
-];
+import { UI, localePath } from "../i18n";
 
 // Layout for the content pages (features, parks, auras, faq): heading,
 // sections, links to the other pages and the download box.
-export default function InfoPage({ path, eyebrow, title, intro, jsonLd = [], cta, ctaText, children }) {
+export default function InfoPage({ lang = "en", path, eyebrow, title, intro, jsonLd = [], cta, ctaText, children }) {
+  const t = UI[lang];
+  const home = SITE_URL + (lang === "el" ? "/el" : "");
   const breadcrumbs = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "OnBars", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: eyebrow, item: `${SITE_URL}${path}` },
+      { "@type": "ListItem", position: 1, name: "OnBars", item: home },
+      { "@type": "ListItem", position: 2, name: eyebrow, item: `${SITE_URL}${localePath(lang, path)}` },
     ],
   };
 
   return (
-    <PageShell>
+    <PageShell lang={lang}>
       {[breadcrumbs, ...jsonLd].map((data, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />
       ))}
@@ -41,15 +36,15 @@ export default function InfoPage({ path, eyebrow, title, intro, jsonLd = [], cta
 
       {children}
 
-      <nav aria-label="More about OnBars" className="max-w-3xl mx-auto px-5 md:px-6 pb-20 md:pb-24">
+      <nav aria-label={t.moreAbout} className="max-w-3xl mx-auto px-5 md:px-6 pb-20 md:pb-24">
         <p className="text-xs font-semibold uppercase tracking-[0.3em] text-zinc-500 mb-5 text-center">
-          More about OnBars
+          {t.moreAbout}
         </p>
         <div className="flex flex-wrap justify-center gap-3">
-          {PAGES.filter((p) => p.href !== path).map((p) => (
+          {t.morePages.filter((p) => p.path !== path).map((p) => (
             <Link
-              key={p.href}
-              href={p.href}
+              key={p.path}
+              href={localePath(lang, p.path)}
               className="rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-medium text-zinc-300 transition hover:border-white/30 hover:text-white active:scale-95"
             >
               {p.label}
@@ -58,7 +53,9 @@ export default function InfoPage({ path, eyebrow, title, intro, jsonLd = [], cta
         </div>
       </nav>
 
-      <DownloadCta title={cta}>{ctaText}</DownloadCta>
+      <DownloadCta lang={lang} title={cta}>
+        {ctaText}
+      </DownloadCta>
     </PageShell>
   );
 }

@@ -4,7 +4,7 @@ import { useState } from "react";
 import PhoneFrame from "./PhoneFrame";
 
 // Muted loop of the app; "Watch full video" swaps in the full trailer with sound.
-export default function AppVideo({ className = "" }) {
+export default function AppVideo({ label = "Watch full video", className = "" }) {
   const [full, setFull] = useState(false);
 
   return (
@@ -44,7 +44,7 @@ export default function AppVideo({ className = "" }) {
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
             <path d="M8 5v14l11-7z" />
           </svg>
-          Watch full video
+          {label}
         </button>
       )}
     </div>

@@ -1,16 +1,12 @@
+import { pageMetadata } from "../../i18n";
 import Link from "next/link";
-import InfoPage, { InfoSection } from "../components/InfoPage";
+import InfoPage, { InfoSection } from "../../components/InfoPage";
 
 const title = "Calisthenics parks near you: the OnBars map of 65,000+ spots";
 const description =
   "Find calisthenics and street workout parks near you on the OnBars map. Confirm unverified spots, add their equipment and photos, and earn rewards in the app.";
 
-export const metadata = {
-  title: { absolute: title },
-  description,
-  alternates: { canonical: "/parks" },
-  openGraph: { type: "website", siteName: "OnBars", title, description, url: "/parks" },
-};
+export const metadata = pageMetadata("en", "/parks", title, description);
 
 export default function Parks() {
   return (
