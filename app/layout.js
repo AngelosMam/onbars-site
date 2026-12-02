@@ -22,6 +22,7 @@ export const metadata = {
   description,
   keywords: ["calisthenics", "street workout", "calisthenics parks", "workout tracker", "pull up bars", "OnBars"],
   applicationName: "OnBars",
+  verification: { google: "AStedZRoOTjpqeCBAnMt7n43FTcPzDLhSmmZQ06YTBg" },
   openGraph: {
     type: "website",
     url: "/",
