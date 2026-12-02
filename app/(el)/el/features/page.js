@@ -44,7 +44,7 @@ export default function Features() {
       <InfoSection
         reverse
         title="Κατέγραψε την προπόνησή σου στο πάρκο"
-        color="#22c55e"
+        color="#6c40fb"
         image={{ src: "/app/workout-tracking.jpg", width: 720, height: 1280, alt: "Εφαρμογή OnBars: καταγραφή κάθε σετ, επανάληψης και hold στην προπόνηση" }}
       >
         <p>
@@ -64,7 +64,7 @@ export default function Features() {
 
       <InfoSection
         title="Άπλωσε την Aura σου και γίνε Spot King"
-        color="#6c40fb"
+        color="#22c55e"
         image={{ src: "/app/spot-king-medals.jpg", width: 720, height: 1468, alt: "Προφίλ στο OnBars με μετάλλια Spot King για κάθε μήνα ως King ενός πάρκου" }}
       >
         <p>

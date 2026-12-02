@@ -73,13 +73,13 @@ Landing page του OnBars, ενός gamified calisthenics app για iOS και
 ## Roadmap
 
 ### Φάση 1: Μέτρηση
-- [ ] Vercel Analytics + Speed Insights
+- [x] Vercel Analytics + Speed Insights (στο `RootDocument.js`, χωρίς cookies). Πρέπει να ενεργοποιηθούν και στο Vercel dashboard.
 - [ ] Event tracking στα κλικ App Store / Google Play
 
 ### Φάση 2: Περισσότερα downloads
 - [ ] Video με pin που αλλάζει χρώμα στον χάρτη (το τωρινό δεν το δείχνει καθαρά)
 - [ ] Έξυπνο download: iPhone → μόνο App Store, Android → μόνο Google Play (το QR για desktop έγινε)
-- [ ] Smart App Banner για iOS (`apple-itunes-app` meta, app id 6772950325)
+- [x] Smart App Banner για iOS (`itunes` στο `rootMetadata`)
 
 ### Φάση 3: Ανάπτυξη
 - [ ] Σελίδες SEO ανά πόλη και park (65.000+ parks). Χρειάζεται πρόσβαση στη βάση των parks του app.

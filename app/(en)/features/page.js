@@ -36,7 +36,7 @@ export default function Features() {
         </p>
       </InfoSection>
 
-      <InfoSection reverse title="Log your workouts at the park" color="#22c55e" image={{ src: "/app/workout-tracking.jpg", width: 720, height: 1280, alt: "OnBars app: tracking every set, rep and hold during a workout" }}>
+      <InfoSection reverse title="Log your workouts at the park" color="#6c40fb" image={{ src: "/app/workout-tracking.jpg", width: 720, height: 1280, alt: "OnBars app: tracking every set, rep and hold during a workout" }}>
         <p>
           Start a workout when you’re within a park’s range and log your sets, reps and holds as you train. Every
           ranked workout counts towards the park’s monthly leaderboard and earns you Aura.
@@ -52,7 +52,7 @@ export default function Features() {
         </ul>
       </InfoSection>
 
-      <InfoSection title="Spread your Aura and become Spot King" color="#6c40fb" image={{ src: "/app/spot-king-medals.jpg", width: 720, height: 1468, alt: "OnBars profile with Spot King medals for every month as King of a park" }}>
+      <InfoSection title="Spread your Aura and become Spot King" color="#22c55e" image={{ src: "/app/spot-king-medals.jpg", width: 720, height: 1468, alt: "OnBars profile with Spot King medals for every month as King of a park" }}>
         <p>
           Every park on the map belongs to one of four Auras: Phoenix, Poseidon, Phantom or Primal. Upload an{" "}
           <strong>Aura Story</strong> with your skill to claim a park and paint its pin in your color. The athlete who

@@ -11,7 +11,7 @@ const Email = () => <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>;
 
 export default function Privacy() {
   return (
-    <LegalPage title="Privacy Policy" updated="September 10, 2026">
+    <LegalPage title="Privacy Policy" updated="December 2, 2026">
       <LegalSection>
         <p className="text-zinc-300">
           OnBars respects your privacy and is committed to protecting your personal data in accordance with the General Data Protection Regulation (GDPR). This privacy policy explains how we collect, use, and protect your information when you use the OnBars mobile application and website.
@@ -52,6 +52,7 @@ export default function Privacy() {
           <li><strong>Mapbox:</strong> Map rendering and geographical data for park discovery.</li>
           <li><strong>Open-Meteo:</strong> Receives your coordinates to display local weather.</li>
           <li><strong>Apple and Google:</strong> Only if you choose to sign in with them.</li>
+          <li><strong>Vercel:</strong> Hosts this website and collects anonymous visit statistics (pages viewed, referrer, country, device type) and page speed data, without cookies.</li>
         </ul>
         <p>We do not sell your personal data and we do not track you across other apps or websites.</p>
       </LegalSection>

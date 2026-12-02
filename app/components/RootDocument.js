@@ -1,4 +1,6 @@
 import { Geist, Geist_Mono, Inter } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { APP_STORE_URL, CONTACT_EMAIL, INSTAGRAM_URL, PLAY_STORE_URL, SITE_URL } from "../links";
 import { OG_IMAGE } from "../i18n";
 import "../globals.css";
@@ -52,6 +54,8 @@ export function rootMetadata({ title, description, locale, path }) {
     description,
     applicationName: "OnBars",
     verification: { google: "AStedZRoOTjpqeCBAnMt7n43FTcPzDLhSmmZQ06YTBg" },
+    // Smart App Banner: Safari on iPhone shows a bar with "Get" / "Open" for the app.
+    itunes: { appId: "6772950325" },
     openGraph: { type: "website", url: path, siteName: "OnBars", locale, title, description, images: [OG_IMAGE] },
     twitter: { card: "summary_large_image", title, description, images: [OG_IMAGE.url] },
   };
@@ -69,6 +73,9 @@ export default function RootDocument({ lang, children }) {
       <body className={`${fonts} antialiased`}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }} />
         {children}
+        {/* Cookieless visitor stats and page speed, shown in the Vercel dashboard. */}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
