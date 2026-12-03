@@ -62,12 +62,15 @@ function SectionHeading({ eyebrow, title, children }) {
   );
 }
 
+// App screenshots in the "Built for the bars" gallery, in order.
+const SCREEN_SRCS = [1, 2, 3, 4, 5, 6, 7].map((n) => `/screen${n}.png`).concat("/app/home-feed.jpg");
+
 // The home page design. Each language passes its own texts as `c`
 // (see app/(en)/page.js and app/(el)/el/page.js).
 export default function HomePage({ lang, c }) {
   const screens = c.screenAlts.map((alt, i) => ({
     alt,
-    src: `/screen${i + 1}.png`,
+    src: SCREEN_SRCS[i],
     width: 720,
     height: 1309,
     glow: Object.values(AURA)[i % 4],

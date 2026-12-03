@@ -70,7 +70,7 @@ const content = {
     "Τα βασικά της ρουτίνας σου: εξοπλισμός, skills και μύες που δουλεύουν",
     "Καταγραφή προπόνησης με σετ, επαναλήψεις και holds",
     "Οθόνη Aura level up",
-    "Bars Feed με posts και Aura takeovers σε πραγματικό χρόνο",
+    "Bars Feed με post προπόνησης, αποτέλεσμα BarDuel και νέο Time Leader",
   ],
   preview: { eyebrow: "Η εφαρμογή", title: "Φτιαγμένο για τα μονόζυγα." },
   auras: {

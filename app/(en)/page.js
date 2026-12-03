@@ -64,7 +64,7 @@ const content = {
     "Routine essentials — equipment, skills worked and activated muscles",
     "Workout log with sets, reps and holds",
     "Aura level-up screen",
-    "Bars Feed with posts and live Aura takeover events",
+    "Bars Feed with a workout post, a BarDuel result and a new Time Leader",
   ],
   preview: { eyebrow: "The app", title: "Built for the bars." },
   auras: {
